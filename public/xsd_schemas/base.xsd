@@ -14,6 +14,7 @@
 			<xsd:sequence>
 				<xsd:element name="clearcache" type="clearcache" minOccurs="0" maxOccurs="1" />
 				<xsd:element name="object" type="object" minOccurs="0" maxOccurs="unbounded" />
+				<xsd:element name="result" type="result" minOccurs="0" maxOccurs="1" />
 			</xsd:sequence>
 			<xsd:anyAttribute processContents="skip" />
 		</xsd:complexType>
@@ -70,6 +71,12 @@
 				</xsd:restriction>
 			</xsd:simpleType>
 		</xsd:attribute>
+	</xsd:complexType>
+
+	<xsd:complexType name="result">
+		<xsd:sequence>
+			<xsd:element name="message" type="xsd:string" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
 	</xsd:complexType>
 
 </xsd:schema>

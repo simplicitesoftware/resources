@@ -11,11 +11,14 @@
 
 	<xsd:element name="simplicite">
 		<xsd:complexType>
-			<xsd:sequence>
-				<xsd:element name="clearcache" type="clearcache" minOccurs="0" maxOccurs="1" />
-				<xsd:element name="object" type="object" minOccurs="0" maxOccurs="unbounded" />
-				<xsd:element name="result" type="result" minOccurs="0" maxOccurs="1" />
-			</xsd:sequence>
+			<xsd:choice>
+				<xsd:sequence>
+					<xsd:element name="clearcache" type="clearcache" minOccurs="0" />
+					<xsd:element name="object" type="object" minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+				<xsd:element name="result" type="result" />
+				<xsd:element name="error" type="error" />
+			</xsd:choice>
 			<xsd:anyAttribute processContents="skip" />
 		</xsd:complexType>
 	</xsd:element>
@@ -74,8 +77,17 @@
 	</xsd:complexType>
 
 	<xsd:complexType name="result">
+		<xsd:all>
+			<xsd:element name="msg" type="xsd:string" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="status" type="xsd:string" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="logId" type="xsd:integer" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="logs" type="xsd:string" minOccurs="0" maxOccurs="1" />
+		</xsd:all>
+	</xsd:complexType>
+
+	<xsd:complexType name="error">
 		<xsd:sequence>
-			<xsd:element name="message" type="xsd:string" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="msg" type="xsd:string" minOccurs="0" maxOccurs="1" />
 		</xsd:sequence>
 	</xsd:complexType>
 
